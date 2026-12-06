@@ -15,11 +15,16 @@ LINE = (
 
 
 def main():
+    # The gate requires 1-180 UTF-8 chars; fail loudly instead of
+    # shipping an entry the judge would list with 0 and no rate.
+    text = LINE.strip()
+    if not 1 <= len(text) <= 180:
+        raise ValueError(f"entry is {len(text)} chars, must be 1-180")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(text)
 
 
 if __name__ == "__main__":
